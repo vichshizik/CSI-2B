@@ -41,7 +41,9 @@ In the table a few possible examples of potentials are provided.
 | Woods-Saxon | $V\left(r\right) = \dfrac{V_{0}}{1+\exp\left(\dfrac{r-b}{a}\right)}, V_{0}=-40, b=1.2, a=0.5$ | `-40/[1+exp([r-1.2]/0.5)]` |
 | Lennard-Jones | $V\left(r\right) = 4\epsilon\left[\left(\dfrac{\sigma}{r}\right)^{12} - \left(\dfrac{\sigma}{r}\right)^{6}\right], \epsilon=1, \sigma=1$ | `4*[(1/r)^12-(1/r)^6]` |
 ### 4. Save/load buttons for parameters.
+These buttons are used to save/load program parameters as a file. After pressing the button the user can select folder and name of the file, which is saved as `.ini` format.
 ### 5. Settings button.
+This button is used to change program settings. More info in [Settings window paragraph](#Settings-window).
 ### 6. Calculate button.
 ## Settings window
 ## Results window
