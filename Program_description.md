@@ -26,7 +26,7 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 |l                  | 0&le;l<&infin;                  | Integer       | |
 |R<sub>ch(m1)</sub> | 0&le;l<&infin;                  | Real          | |
 |R<sub>ch(m2)</sub> | 0&le;l<&infin;                  | Real          | |
-|Units              | -                               | -             | |
+|Units              |                                 |               | |
 
 ### 3. The field for entering the potential equation.
 
@@ -37,6 +37,7 @@ Here are a few possible examples:
 -
 -
 -
+
 ### 4. Save/load buttons for parameters.
 ### 5. Settings button.
 ### 6. Calculate button.
