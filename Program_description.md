@@ -38,8 +38,8 @@ In the table a few possible examples of potentials are provided.
 | Potential | Mathematical form | Entering form |
 | --- | --- | --- |
 | Spherically symmetric harmonic oscillator | $V\left(r\right) = \dfrac{\mu\omega^{2}r^{2}}{2}, \omega=1, \mu=1$ | `r*r/2` |
-| Woods-Saxon | $V\left(r\right) = \dfrac{V_{0}}{1+\exp\left(\dfrac{r-b}{a}\right)}, V0=-40, b=1.2, a=0.5$ | `-40/[1+exp([r-1.2]/0.5)]` |
-| | |
+| Woods-Saxon | $V\left(r\right) = \dfrac{V_{0}}{1+\exp\left(\dfrac{r-b}{a}\right)}, V_{0}=-40, b=1.2, a=0.5$ | `-40/[1+exp([r-1.2]/0.5)]` |
+| Lennard-Jones | $V\left(r\right) = 4\epsilon\[\(\dfrac{\sigma}{r}\)^{12} - \dfrac{\sigma}{r}\)^{6}\], \epsilon=1, \sigma=1$ | `4*[(1/r)^12-(1/r)^6]` |
 ### 4. Save/load buttons for parameters.
 ### 5. Settings button.
 ### 6. Calculate button.
