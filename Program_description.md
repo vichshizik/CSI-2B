@@ -2,8 +2,6 @@
 ## Main window
 ![Interface of the main window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_MainWindow.png)
 
-The main window has several parts of the interface.
-
 ### 1. The potential graph.
 
 The potential graph is shown as the blue line with red cicles, which represent points of the computational grid.
