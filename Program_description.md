@@ -14,7 +14,15 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 
 
 ### 2. Fields for enetering parameters of the problem.
-
+- R<sup><sub>min</sup></sub> (0 <= R<sup><sub>min</sup></sub> < &infin;)
+- R<sup><sub>max</sup></sub>
+- h
+- h<sup><sub>spl</sup></sub>
+- m<sup><sub>1</sup></sub>
+- m<sup><sub>2</sup></sub>
+- l
+- R<sup><sub>ch(m1)</sup></sub>
+- R<sup><sub>ch(m2)</sup></sub>
 ### 3. The field for entering the potential equation.
 ### 4. Save/load buttons for parameters.
 ### 5. Settings button.
