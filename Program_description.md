@@ -28,7 +28,7 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 |R<sub>ch(m2)</sub> | 0&le;l<&infin;                  | Real          | |
 |Units              |                                 |               | |
 
-### 3. The field for entering the potential equation.
+3. The field for entering the potential equation.
 
 The potential can be entered as mathematical expression over "r". Full list of possible functions to use can be found on [ExprTk website](https://www.partow.net/programming/exprtk/index.html).
 Here are a few possible examples:
