@@ -48,6 +48,21 @@ The button is used to start calculations. [Results window](#Results-window) will
 ![Interface of the settings window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Settings.png)
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
+
+### 1. Wave/Radial function graph.
+
+### 2. Energy state value.
+
+### 3. Charge radii.
+
+### 4. Changing view buttons.
+
+### 5. Mesh points switch.
+
+### 6. Parameters of a problem.
+
+### 7. Save file button.
+
 ## Save file window
 ![Interface of the save file window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_SaveFile.png)
 # Calculation example
