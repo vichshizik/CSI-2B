@@ -14,7 +14,7 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 
 
 ### 2. Fields for enetering parameters of the problem.
-- R<sup>min</sup> (0&le;R<sup><sub>min</sup></sub><&infin;)
+- R<sub>min</sub> (0&le;R<sub>min</sub><&infin;)
 - R<sub>max</sub>
 - h
 - h<sup><sub>spl</sup></sub>
