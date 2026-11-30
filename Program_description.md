@@ -28,7 +28,13 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 |Units              | -                               | -             | |
 
 ### 3. The field for entering the potential equation.
-The potential can be entered as mathematical expression over **r**. Full list of possible functions to use can be found on [ExprTk website](https://www.partow.net/programming/exprtk/index.html).
+The potential can be entered as mathematical expression over "r". Full list of possible functions to use can be found on [ExprTk website](https://www.partow.net/programming/exprtk/index.html).
+Here are a few possible examples:
+-
+-
+-
+-
+-
 ### 4. Save/load buttons for parameters.
 ### 5. Settings button.
 ### 6. Calculate button.
