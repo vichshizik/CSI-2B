@@ -14,6 +14,7 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 
 
 ### 2. Fields for enetering parameters of the problem.
+
 | Variable          | Valid value                     | Type of value | Description |
 | ---               | ---                             | ---           | --- |
 |R<sub>min</sub>    | 0&le;R<sub>min</sub><&infin;    | Real          | |
@@ -28,6 +29,7 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 |Units              | -                               | -             | |
 
 ### 3. The field for entering the potential equation.
+
 The potential can be entered as mathematical expression over "r". Full list of possible functions to use can be found on [ExprTk website](https://www.partow.net/programming/exprtk/index.html).
 Here are a few possible examples:
 -
