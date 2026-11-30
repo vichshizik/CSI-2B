@@ -36,7 +36,7 @@ The potential can be entered as mathematical expression over "r". Full list of p
 In the table a few possible examples of potentials are provided.
 
 | Potential | Mathematical form | Entering form |
-| --- | --- |
+| --- | --- | --- |
 | Spherically symmetric harmonic oscillator | $V\left(r\right) = \dfrac{\mu\omega^{2}r^{2}}{2}$ | |
 | Woods-Saxon |  | `-40/(exp)` |
 | | |
