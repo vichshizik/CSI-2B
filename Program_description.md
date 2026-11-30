@@ -43,9 +43,11 @@ These buttons are used to save/load program parameters as a file. After pressing
 ### 5. Settings button.
 This button is used to change program settings. More info in [Settings window paragraph](#Settings-window).
 ### 6. Calculate button.
+The button is used to start calculations. [Results window](#Results-window) will appear after calculations are done. Also, there are estimated RAM usage and elapsed time of calculations above the button.
 ## Settings window
+![Interface of the settings window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Settings.png)
 ## Results window
-![Interface of the main window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
+![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
 ## Save file window
-
+![Interface of the save file window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_SaveFile.png)
 # Calculation example
