@@ -14,15 +14,18 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 
 
 ### 2. Fields for enetering parameters of the problem.
-- R<sub>min</sub> (0&le;R<sub>min</sub><&infin; | Real)
-- R<sub>max</sub> (0&lt;R<sub>max</sub><&infin; | Real)
-- h (0&lt;h<R<sub>max</sub> | Real)
-- h<sub>spl</sub> (0&lt;h<sub>spl</sub>< h | Real)
-- m<sub>1</sub> (0&lt;m<sub>1</sub><&infin; | Real)
-- m<sub>2</sub> (0&lt;m<sub>2</sub><&infin; | Real)
-- l (0&le;l<&infin; | Integer)
-- R<sup><sub>ch(m1)</sup></sub> (0&le;l<&infin; | Integer)
-- R<sup><sub>ch(m2)</sup></sub>
+
+| Variable | Valid value | Type of value | Description |
+| ---               | ---                             | ---       | --- |
+|R<sub>min</sub>    | 0&le;R<sub>min</sub><&infin;    | Real      | |
+|R<sub>max</sub>    | 0&lt;R<sub>max</sub><&infin;    | Real      | |
+|h                  | 0&lt;h<R<sub>max</sub>          | Real      | |
+|h<sub>spl</sub>    | 0&lt;h<sub>spl</sub>< h         | Real      | |
+|m<sub>1</sub>      | 0&lt;m<sub>1</sub><&infin;      | Real      | |
+|m<sub>2</sub>      | 0&lt;m<sub>2</sub><&infin;      | Real      | |
+|l                  | 0&le;l<&infin;                  | Integer   | |
+|R<sub>ch(m1)</sub> | 0&le;l<&infin;                  | Real      | |
+|R<sub>ch(m2)</sub> | 0&le;l<&infin;                  | Real      | |
 ### 3. The field for entering the potential equation.
 ### 4. Save/load buttons for parameters.
 ### 5. Settings button.
