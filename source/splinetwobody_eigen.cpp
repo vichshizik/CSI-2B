@@ -152,7 +152,6 @@ void SplineTwoBody_Eigen::MethodSplainNatural(int p)
     {
         X_norm[i+1] = Mesh[i+1];
         Y_norm[i+1] = Matrix_Xi(i, p) * Matrix_Xi(i, p);
-        qDebug() << Y_norm[i+1];
     }
     X_norm[matrix_size+1] = Mesh[matrix_size+1];
     Y_norm[matrix_size+1] = 0;

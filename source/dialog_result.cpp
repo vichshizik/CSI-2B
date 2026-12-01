@@ -18,7 +18,6 @@ Dialog_result::Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_num
 
     connect(ui->PlotWavesAndRadial, SIGNAL(mouseMove(QMouseEvent*)), SLOT(MouseMovePlotWaveAndRadial(QMouseEvent*)));
     connect(ui->PlotWavesAndRadial, SIGNAL(mouseWheel(QWheelEvent*)),  SLOT(MouseWheelPlotWaveAndRadial(QWheelEvent*)));
-    connect(this, SIGNAL(closeEvent()), this, SLOT(Window_Closed()));
 
     CoordText = new QCPItemText(ui->PlotWavesAndRadial);
     CoordText->setText(QString("(%1, %2)").arg(0).arg(0));
@@ -223,5 +222,20 @@ void Dialog_result::on_Switch_MeshPoints_stateChanged()
 void Dialog_result::Window_Closed()
 {
     emit transfer_Window_Closed(index);
+}
+
+void Dialog_result::Index_Shift()
+{
+    index--;
+}
+
+int Dialog_result::Get_index()
+{
+    return index;
+}
+
+void Dialog_result::on_Dialog_result_finished()
+{
+    Window_Closed();
 }
 

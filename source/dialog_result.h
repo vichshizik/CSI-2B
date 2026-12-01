@@ -18,6 +18,8 @@ class Dialog_result : public QDialog
 public:
     explicit Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_numbers, int Sci_times_notation, int Units_selected, QString parameters, int index_window, QWidget *parent = nullptr);
     ~Dialog_result();
+    void Index_Shift();
+    int Get_index();
 
 signals:
     void transfer_Window_Closed(int);
@@ -36,6 +38,8 @@ private slots:
     void on_Switch_MeshPoints_stateChanged();
 
     void on_RadialWaveButton_clicked();
+
+    void on_Dialog_result_finished();
 
 private:
     Ui::Dialog_result *ui;
@@ -66,6 +70,7 @@ private:
     void DrawCrossAndCoord(QPoint Cursor);
     std::string GetFormattedNumber(double Value);
     void Window_Closed();
+
 
 };
 

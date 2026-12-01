@@ -153,28 +153,33 @@ void MainWindow::on_Calculate_Button_clicked()
     {
         std::string message = "Not enough memory.";
         QMessageBox::warning(this, "Error", tr(message.c_str()), QMessageBox::Ok);
-        return;
     }
-    if(ui->Switch_EnergyLimit->isChecked())
+    else if(Result_Window.size() > 255)
     {
-        SuccessCalc = Task.Calculate_on_CPU(LineEditCalcParams[4]->text().toDouble(), ui->progressBar, LineEditCalcParams[9]->text().toDouble());
+        std::string message = "The limit on the number of windows has been exceeded.\n";
+        QMessageBox::warning(this, "Error", tr(message.c_str()), QMessageBox::Ok);
     }
-    else
-    {
-        SuccessCalc = Task.Calculate_on_CPU(LineEditCalcParams[4]->text().toDouble(), ui->progressBar);
-    }
-    if(SuccessCalc)
-    {
-        QString parameters = "Rmax=" + QString::number(LineEditCalcParams[1]->text().toDouble())
-                             + "|" + "Rmin=" + QString::number(LineEditCalcParams[0]->text().toDouble())
-                             + "|" + "h=" + QString::number(LineEditCalcParams[2]->text().toDouble())
-                             + "|" + "hspline=" + QString::number(LineEditCalcParams[3]->text().toDouble())
-                            + "|" + "l=" + QString::number(LineEditCalcParams[4]->text().toDouble())
-                             + "|" + "mass1=" + QString::number(LineEditCalcParams[5]->text().toDouble())
-                             + "|" + "mass2=" + QString::number(LineEditCalcParams[6]->text().toDouble())
-                             + "|" + "Rch1=" + QString::number(LineEditCalcParams[7]->text().toDouble())
-                             + "|" + "Rch2=" + QString::number(LineEditCalcParams[8]->text().toDouble())
-                             + "|" + "Potential=" + QString::fromStdString(Potential_Expression) + "|";
+    else{
+        if(ui->Switch_EnergyLimit->isChecked())
+        {
+            SuccessCalc = Task.Calculate_on_CPU(LineEditCalcParams[4]->text().toDouble(), ui->progressBar, LineEditCalcParams[9]->text().toDouble());
+        }
+        else
+        {
+            SuccessCalc = Task.Calculate_on_CPU(LineEditCalcParams[4]->text().toDouble(), ui->progressBar);
+        }
+        if(SuccessCalc)
+        {
+            QString parameters = "Rmax=" + QString::number(LineEditCalcParams[1]->text().toDouble())
+            + "|" + "Rmin=" + QString::number(LineEditCalcParams[0]->text().toDouble())
+                + "|" + "h=" + QString::number(LineEditCalcParams[2]->text().toDouble())
+                + "|" + "hspline=" + QString::number(LineEditCalcParams[3]->text().toDouble())
+                + "|" + "l=" + QString::number(LineEditCalcParams[4]->text().toDouble())
+                + "|" + "mass1=" + QString::number(LineEditCalcParams[5]->text().toDouble())
+                + "|" + "mass2=" + QString::number(LineEditCalcParams[6]->text().toDouble())
+                + "|" + "Rch1=" + QString::number(LineEditCalcParams[7]->text().toDouble())
+                + "|" + "Rch2=" + QString::number(LineEditCalcParams[8]->text().toDouble())
+                + "|" + "Potential=" + QString::fromStdString(Potential_Expression) + "|";
             switch(ui->UnitsType_Select->currentIndex())
             {
             case(0):
@@ -187,21 +192,22 @@ void MainWindow::on_Calculate_Button_clicked()
                 parameters = parameters + "Units=" + "Atmoic units";
                 break;
             }
-        //Task.Show_WaveFunctions();
-        Create_Result_Window(Task, parameters, Result_Window.size());
-    }
-    else
-    {
-        if(Task.IsMemAllocFailed())
-        {
-            std::string message = "Not enough memory.";
-            QMessageBox::warning(this, "Error", tr(message.c_str()), QMessageBox::Ok);
+            //Task.Show_WaveFunctions();
+            Create_Result_Window(Task, parameters, Result_Window.size());
         }
-        else if (!Task.IsBoundStatesExist())
+        else
         {
-            std::string message = "There is no bound states or the parameters are wrong.\n"
-                                  "The lowest bound state is E = " + std::to_string(Task.GetGroundState());
-            QMessageBox::warning(this, "Error", tr(message.c_str()), QMessageBox::Ok);
+            if(Task.IsMemAllocFailed())
+            {
+                std::string message = "Not enough memory.";
+                QMessageBox::warning(this, "Error", tr(message.c_str()), QMessageBox::Ok);
+            }
+            else if (!Task.IsBoundStatesExist())
+            {
+                std::string message = "There is no bound states or the parameters are wrong.\n"
+                                      "The lowest bound state is E = " + std::to_string(Task.GetGroundState());
+                QMessageBox::warning(this, "Error", tr(message.c_str()), QMessageBox::Ok);
+            }
         }
     }
     ui->Calculate_Button->setEnabled(true);

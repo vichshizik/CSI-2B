@@ -110,6 +110,13 @@ void MainWindow::Close_Result_Window(int index)
 {
     Result_Window[index]->deleteLater();
     Result_Window.removeAt(index);
+    if(Result_Window.size() > 0)
+    {
+        for(int i = index; i < Result_Window.size(); i++)
+        {
+            Result_Window[i]->Index_Shift();
+        }
+    }
 }
 
 void MainWindow::Create_Result_Window(SplineTwoBody_Eigen &Task, QString &parameters, int index)
