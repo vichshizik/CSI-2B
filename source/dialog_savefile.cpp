@@ -53,7 +53,7 @@ void Dialog_SaveFile::UpdateNameAndFolderOfFiles()
     //ui->FileNameShowLabel->setAlignment(Qt::AlignCenter);
 }
 
-void Dialog_SaveFile::on_PrefixNameEdit_textEdited(const QString &arg1)
+void Dialog_SaveFile::on_PrefixNameEdit_textEdited()
 {
     UpdateNameAndFolderOfFiles();
 }

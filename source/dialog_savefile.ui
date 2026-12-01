@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>250</width>
-    <height>294</height>
+    <width>403</width>
+    <height>348</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -34,6 +34,12 @@
   <layout class="QFormLayout" name="formLayout">
    <item row="0" column="0">
     <widget class="QLabel" name="label_20">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
      <property name="minimumSize">
       <size>
        <width>100</width>
@@ -72,22 +78,28 @@
    </item>
    <item row="0" column="1">
     <widget class="QComboBox" name="FunctionType_Select">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>20</height>
+       <height>30</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>20</height>
+       <height>30</height>
       </size>
      </property>
      <property name="baseSize">
       <size>
        <width>0</width>
-       <height>20</height>
+       <height>30</height>
       </size>
      </property>
      <property name="font">
@@ -99,6 +111,12 @@
    </item>
    <item row="1" column="0">
     <widget class="QLabel" name="label_21">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
      <property name="minimumSize">
       <size>
        <width>100</width>
@@ -140,19 +158,19 @@
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>20</height>
+       <height>25</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>20</height>
+       <height>25</height>
       </size>
      </property>
      <property name="baseSize">
       <size>
        <width>0</width>
-       <height>20</height>
+       <height>25</height>
       </size>
      </property>
      <property name="font">
@@ -179,6 +197,12 @@
    </item>
    <item row="3" column="0" colspan="2">
     <widget class="QLabel" name="FileNameShowLabel">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
      <property name="minimumSize">
       <size>
        <width>0</width>
@@ -213,19 +237,19 @@
      <property name="minimumSize">
       <size>
        <width>232</width>
-       <height>20</height>
+       <height>30</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>20</height>
+       <height>30</height>
       </size>
      </property>
      <property name="baseSize">
       <size>
-       <width>0</width>
-       <height>0</height>
+       <width>232</width>
+       <height>30</height>
       </size>
      </property>
      <property name="font">
@@ -246,16 +270,22 @@
    </item>
    <item row="4" column="0" colspan="2">
     <widget class="QPushButton" name="pushButton">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
      <property name="minimumSize">
       <size>
        <width>232</width>
-       <height>20</height>
+       <height>30</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>20</height>
+       <height>30</height>
       </size>
      </property>
      <property name="font">

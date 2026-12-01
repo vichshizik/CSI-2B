@@ -1,7 +1,7 @@
 #include "dialog_result.h"
 #include "ui_dialog_result.h"
 
-Dialog_result::Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_numbers, int Sci_times_notation, int Units_selected, QString parameters, QWidget *parent)
+Dialog_result::Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_numbers, int Sci_times_notation, int Units_selected, QString parameters, int index_window, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::Dialog_result)
 {
@@ -13,12 +13,12 @@ Dialog_result::Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_num
     this->Sci_times_notation = Sci_times_notation;
     this->Wave_Radial = false;
     ui->Parameters_Box->setText(parameters);
-
+    index = index_window;
     SaveFile_Window = new Dialog_SaveFile(Functions_x, Wave_functions, Radial_functions, Energies, Size_splined, Size_states, parameters, this);
-
 
     connect(ui->PlotWavesAndRadial, SIGNAL(mouseMove(QMouseEvent*)), SLOT(MouseMovePlotWaveAndRadial(QMouseEvent*)));
     connect(ui->PlotWavesAndRadial, SIGNAL(mouseWheel(QWheelEvent*)),  SLOT(MouseWheelPlotWaveAndRadial(QWheelEvent*)));
+    connect(this, SIGNAL(closeEvent()), this, SLOT(Window_Closed()));
 
     CoordText = new QCPItemText(ui->PlotWavesAndRadial);
     CoordText->setText(QString("(%1, %2)").arg(0).arg(0));
@@ -215,7 +215,13 @@ std::string Dialog_result::GetFormattedNumber(double Value)
     }
 }
 
-void Dialog_result::on_Switch_MeshPoints_stateChanged(int arg1)
+void Dialog_result::on_Switch_MeshPoints_stateChanged()
 {
     Replot_Graph();
 }
+
+void Dialog_result::Window_Closed()
+{
+    emit transfer_Window_Closed(index);
+}
+

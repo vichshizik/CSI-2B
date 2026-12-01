@@ -18,7 +18,7 @@ public:
     ~Dialog_SaveFile();
 
 private slots:
-    void on_PrefixNameEdit_textEdited(const QString &arg1);
+    void on_PrefixNameEdit_textEdited();
 
     void on_buttonBox_accepted();
 

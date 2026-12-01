@@ -3,7 +3,6 @@
 #include "splinetwobody_eigen.h"
 #include "dialog_settings.h"
 #include "dialog_result.h"
-#include "dialog_savefile.h"
 #include <QSettings>
 
 MainWindow::MainWindow(QWidget *parent)
@@ -14,64 +13,41 @@ MainWindow::MainWindow(QWidget *parent)
     Settings_Window = new Dialog_settings(this);
     Program_settings_path = qApp->applicationDirPath() + "/config.ini";
 
-    //Description of the variables
-    ui->Rmin_Label->setToolTip("The lower limit of the calculation mesh");
-    ui->Rmax_Label->setToolTip("The upper limit of the calculation mesh");
-    ui->Step_Label->setToolTip("The step of the calculation mesh");
-    ui->StepSpline_Label->setToolTip("The step of spline interpolation.\n"
-                                     "It must be less than the step of the mesh");
-    ui->l_Label->setToolTip("The orbital quantum number");
-    ui->m1_Label->setToolTip("The mass of the first particle");
-    ui->m2_Label->setToolTip("The mass of the second particle");
-    ui->Radius1_Label->setToolTip("The rms charge radii of the first particle");
-    ui->Radius2_Label->setToolTip("The rms charge radii of the second particle");
-    ui->m2_Label->setToolTip("The mass of the second particle");
-    ui->Units_Label->setToolTip("Units selection for output results\n");
-    ui->Potential_Label->setToolTip("Potential input.\n"
-                                    "* - for multiplication.\n"
-                                    "^ - for raising a number to a power.\n"
-                                    "/ - for division.\n"
-                                    "+/- - for addition/substraction.\n"
-                                    "It also supports functions like erf(), abs(), sin(), cos() etc.");
-
-
     //Units select add types
     ui->UnitsType_Select->addItem("GeV|fm");
     ui->UnitsType_Select->addItem("Atomic units");
 
-    ui->Calc_settings_Radius1_Box->setEnabled(false);
-    ui->Calc_settings_Radius1_Box->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: gray; color: black;}");
-    ui->Calc_settings_Radius2_Box->setEnabled(false);
-    ui->Calc_settings_Radius2_Box->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: gray; color: black;}");
+    LineEditCalcParams = {ui->Calc_settings_R_min_Box,
+                          ui->Calc_settings_R_max_Box,
+                          ui->Calc_settings_Step_Box,
+                          ui->Calc_settings_SplineStep_Box,
+                          ui->Calc_settings_l_Box,
+                          ui->Calc_settings_Mass1_Box,
+                          ui->Calc_settings_Mass2_Box,
+                          ui->Calc_settings_Radius1_Box,
+                          ui->Calc_settings_Radius2_Box,
+                          ui->Calc_settings_EnergyLimit_Box};
 
-    connect(Settings_Window, &Dialog_settings::transfer_Visual_R_min_Box_textEdited, this, &MainWindow::receive_Visual_R_min_Box_textEdited);
-    connect(Settings_Window, &Dialog_settings::transfer_Visual_R_max_Box_textEdited, this, &MainWindow::receive_Visual_R_max_Box_textEdited);
-    connect(Settings_Window, &Dialog_settings::transfer_Visual_Step_Box_textEdited, this, &MainWindow::receive_Visual_Step_Box_textEdited);
-    connect(Settings_Window, &Dialog_settings::transfer_Decimal_point_Box_valueChanged, this, &MainWindow::receive_Decimal_point_Box_valueChanged);
-    connect(Settings_Window, &Dialog_settings::transfer_EnergyLimit_Box_textEdited, this, &MainWindow::receive_EnergyLimit_Box_textEdited);
-    connect(Settings_Window, &Dialog_settings::transfer_Switch_EnergyLimit_stateChanged, this, &MainWindow::receive_Switch_EnergyLimit_stateChanged);
+    for (QLineEdit* LineEdit : LineEditCalcParams) {
+        connect(LineEdit, &QLineEdit::textChanged, this, &MainWindow::Calc_Settings_textEdited);
+    }
+    connect(Settings_Window, &Dialog_settings::transfer_Visual_Settings_textEdited, this, &MainWindow::Visual_Settings_textEdited);
     connect(ui->PlotPotential, SIGNAL(mouseMove(QMouseEvent*)), SLOT(MouseMovePlotPotential(QMouseEvent*)));
     connect(ui->PlotPotential, SIGNAL(mouseWheel(QWheelEvent*)),  SLOT(MouseWheelPlotPotential(QWheelEvent*)));
 
 
     //Create and fill Success flags for LineEdit boxes
-    Calc_settings_success.resize(9);
-    Calc_settings_success.fill(true);
-    Visual_settings_success.resize(4);
-    Visual_settings_success.fill(true);
+    LineEditCalcParams_success.resize(10);
+    LineEditCalcParams_success.fill(true);
+    VisualSettings_success.resize(3);
+    VisualSettings_success.fill(true);
     Potential_success = true;
-    EnergyLimit_Enabled = false;
-    Charge_Enabled = false;
 
 
     //Set to zero progress bar
     ui->progressBar->setValue(0);
 
     //Settings Window
-    Visual_R_max_d = Settings_Window->get_Visual_R_max_Box()->text().toDouble();
-    Visual_R_min_d = Settings_Window->get_Visual_R_min_Box()->text().toDouble();
-    Visual_Step_d = Settings_Window->get_Visual_Step_Box()->text().toDouble();
-    Decimal_points_numbers = Settings_Window->get_Decimal_point_Box();
     Sci_times_notation = 1e4;
 
     //Settings for PlotPotential
@@ -115,7 +91,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     LoadSettings(Program_settings_path);
     Calc_Settings_textEdited();
-    Visual_Settings_textEdited();
     Potential_Equation_Parse();
 
     //Calculate needed RAM (max)
@@ -129,6 +104,19 @@ MainWindow::~MainWindow()
 {
     delete ui;
     delete Settings_Window;
+}
+
+void MainWindow::Close_Result_Window(int index)
+{
+    Result_Window[index]->deleteLater();
+    Result_Window.removeAt(index);
+}
+
+void MainWindow::Create_Result_Window(SplineTwoBody_Eigen &Task, QString &parameters, int index)
+{
+    Result_Window.append(new Dialog_result(Task, Settings_Window->get_Decimal_point_Box()->value(), Sci_times_notation, ui->UnitsType_Select->currentIndex(), parameters, index, this));
+    Result_Window[index]->show();
+    connect(Result_Window[index], &Dialog_result::transfer_Window_Closed, this, &MainWindow::Close_Result_Window);
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)
@@ -150,3 +138,26 @@ void MainWindow::closeEvent(QCloseEvent *event)
             break;
         }
 }
+
+void MainWindow::DescriptionOfBoxes()
+{
+    ui->Rmin_Label->setToolTip("The lower limit of the calculation mesh");
+    ui->Rmax_Label->setToolTip("The upper limit of the calculation mesh");
+    ui->Step_Label->setToolTip("The step of the calculation mesh");
+    ui->StepSpline_Label->setToolTip("The step of spline interpolation.\n"
+                                     "It must be less than the step of the mesh");
+    ui->l_Label->setToolTip("The orbital quantum number");
+    ui->m1_Label->setToolTip("The mass of the first particle");
+    ui->m2_Label->setToolTip("The mass of the second particle");
+    ui->Radius1_Label->setToolTip("The rms charge radii of the first particle");
+    ui->Radius2_Label->setToolTip("The rms charge radii of the second particle");
+    ui->Units_Label->setToolTip("Units selection for output results\n");
+    ui->Potential_Label->setToolTip("Potential input.\n"
+                                    "* - for multiplication.\n"
+                                    "^ - for raising a number to a power.\n"
+                                    "/ - for division.\n"
+                                    "+/- - for addition/substraction.\n"
+                                    "It also supports functions like erf(), abs(), sin(), cos() etc.");
+    ui->Switch_EnergyLimit->setToolTip("The energy which determines the upper limit of bound states energy");
+}
+

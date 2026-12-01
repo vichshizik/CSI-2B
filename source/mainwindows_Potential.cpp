@@ -4,21 +4,21 @@
 
 void MainWindow::Potential_Equation_Parse()
 {
-    if(Visual_settings_success[0] && Visual_settings_success[1] && Visual_settings_success[2])
+    if(VisualSettings_success[0] && VisualSettings_success[1] && VisualSettings_success[2])
     {
         Potential_Expression = ui->Potential_Equation_Box->text().toStdString();
         if(Potential_Equation_Parser.compile(Potential_Expression, Potential_Equation_Expression))
         {
-            int N = (Visual_R_max_d - Visual_R_min_d)/Visual_Step_d + 1;
+            int N = (Settings_Window->get_LineEditVisualSettings()[1]->text().toDouble() - Settings_Window->get_LineEditVisualSettings()[0]->text().toDouble())/Settings_Window->get_LineEditVisualSettings()[2]->text().toDouble() + 1;
             Potential_success = true;
             //Potential_Equation_Table.add_constants();
             ui->PlotPotential->graph(0)->data()->clear();
             DataPotentialPoints_x.clear();
             DataPotentialPoints_y.clear();
-            ui->Potential_Equation_Box->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: white; color: black;}");
+            LineEditSetNoErrorState(ui->Potential_Equation_Box);
             for(int i = 0; i < N; i++)
             {
-                Potential_Equation_Parse_R = Visual_R_min_d + i*Visual_Step_d;
+                Potential_Equation_Parse_R = Settings_Window->get_LineEditVisualSettings()[0]->text().toDouble() + i*Settings_Window->get_LineEditVisualSettings()[2]->text().toDouble();
                 DataPotentialPoints_x.append(Potential_Equation_Parse_R);
                 DataPotentialPoints_y.append(Potential_Equation_Expression.value());
             }
@@ -27,9 +27,8 @@ void MainWindow::Potential_Equation_Parse()
         }
         else
         {
+            LineEditSetErrorState(ui->Potential_Equation_Box, "The entered expression is incorrect");
             Potential_success = false;
-            ui->Potential_Equation_Box->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: red; color: black;}");
-            ui->Calc_settings_R_min_Box->setToolTip("The entered expression is incorrect");
         }
         Set_button_activity(ui->Calculate_Button, Potential_success);
     }

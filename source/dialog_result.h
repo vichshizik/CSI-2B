@@ -16,8 +16,11 @@ class Dialog_result : public QDialog
     Q_OBJECT
 
 public:
-    explicit Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_numbers, int Sci_times_notation, int Units_selected, QString parameters, QWidget *parent = nullptr);
+    explicit Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_numbers, int Sci_times_notation, int Units_selected, QString parameters, int index_window, QWidget *parent = nullptr);
     ~Dialog_result();
+
+signals:
+    void transfer_Window_Closed(int);
 
 private slots:
     void on_Energy_Select_currentIndexChanged(int index);
@@ -30,7 +33,7 @@ private slots:
 
     void on_SaveFileButton_clicked();
 
-    void on_Switch_MeshPoints_stateChanged(int arg1);
+    void on_Switch_MeshPoints_stateChanged();
 
     void on_RadialWaveButton_clicked();
 
@@ -56,11 +59,13 @@ private:
 
     int Decimal_points_numbers;
     int Sci_times_notation;
+    int index;
 
     void Replot_Graph();
 
     void DrawCrossAndCoord(QPoint Cursor);
     std::string GetFormattedNumber(double Value);
+    void Window_Closed();
 
 };
 

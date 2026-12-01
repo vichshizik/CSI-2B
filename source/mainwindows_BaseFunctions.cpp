@@ -1,6 +1,32 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
+void MainWindow::ChangeLineEditEnableState(QLineEdit* lineedit, bool state)
+{
+    if(state)
+    {
+        lineedit->setEnabled(state);
+        lineedit->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: white; color: black;}");
+    }
+    else
+    {
+        lineedit->setEnabled(state);
+        lineedit->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: gray; color: black;}");
+    }
+}
+
+void MainWindow::LineEditSetErrorState(QLineEdit* lineedit, QString ToolTipError)
+{
+    lineedit->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: orange; color: black;}");
+    lineedit->setToolTip(ToolTipError);
+}
+
+void MainWindow::LineEditSetNoErrorState(QLineEdit* lineedit)
+{
+    lineedit->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: white; color: black;}");
+    lineedit->setToolTip("");
+}
+
 void MainWindow::Set_Graph_Style(QCustomPlot *Graph)
 {
     Graph->axisRect()->setupFullAxesBox();
@@ -20,19 +46,21 @@ void MainWindow::Set_Graph_Style(QCustomPlot *Graph)
     Graph->yAxis->grid()->setZeroLinePen(Qt::SolidLine);
 }
 
-void MainWindow::Check_container(bool &Success, QLineEdit *_LineEdit, double &Value)
+void MainWindow::Check_container(QLineEdit *_lineedit, bool &Success)
 {
-    _LineEdit->text().toDouble(&Success);
-    if(!Success || _LineEdit->text().isEmpty())
+    bool Success_new = Success;
+    _lineedit->text().toDouble(&Success_new);
+    if(Success != Success_new)
     {
-        _LineEdit->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: red; color: black;}");
-        _LineEdit->setToolTip("The entered value is not a number");
-    }
-    else
-    {
-        Value = _LineEdit->text().toDouble(&Success);
-        _LineEdit->setStyleSheet("QLineEdit { border: 1px solid; border-color: rgb(0, 0, 0); border-radius: 2px; background-color: white; color: black;}");
-        _LineEdit->setToolTip("");
+        Success = Success_new;
+        if(!Success || _lineedit->text().isEmpty())
+        {
+            LineEditSetErrorState(_lineedit, "The entered value is not a number");
+        }
+        else
+        {
+            LineEditSetNoErrorState(_lineedit);
+        }
     }
 }
 
@@ -69,22 +97,25 @@ void MainWindow::GetFormattedNumber(double Value, std::string &FormattedNumber)
 {
     if(abs(Value) > Sci_times_notation)
     {
-        FormattedNumber = std::string(std::format("{:.{}E}", Value, Decimal_points_numbers));
+        FormattedNumber = std::string(std::format("{:.{}E}", Value, Settings_Window->get_Decimal_point_Box()->value()));
     }
     else
     {
-        FormattedNumber = std::string(std::format("{:.{}f}", Value, Decimal_points_numbers));
+        FormattedNumber = std::string(std::format("{:.{}f}", Value, Settings_Window->get_Decimal_point_Box()->value()));
     }
 }
 
 void MainWindow::CalculateRAMNeeded()
 {
-    double RAM = ((Calc_settings_R_max_d - Calc_settings_R_min_d)/Calc_settings_h_step_d)*((Calc_settings_R_max_d - Calc_settings_R_min_d)/Calc_settings_h_step_d)*2
-                 + (Calc_settings_R_max_d - Calc_settings_R_min_d)/Calc_settings_h_spline_step_d*(Calc_settings_R_max_d - Calc_settings_R_min_d)/Calc_settings_h_step_d*2;
-    RAM = RAM*8/1024/1024;
-    RAM = 1.0*int(RAM * 1000)/1000;
-    if(Calc_settings_success[0] && Calc_settings_success[1] && Calc_settings_success[2] && Calc_settings_success[3])
+    if(LineEditCalcParams_success[0] && LineEditCalcParams_success[1] && LineEditCalcParams_success[2] && LineEditCalcParams_success[3])
     {
+        double RAM = ((LineEditCalcParams[1]->text().toDouble()- LineEditCalcParams[0]->text().toDouble())/(LineEditCalcParams[2]->text().toDouble())
+                          *((LineEditCalcParams[1]->text().toDouble() - LineEditCalcParams[0]->text().toDouble())/LineEditCalcParams[2]->text().toDouble())*2
+                 + (LineEditCalcParams[1]->text().toDouble() - LineEditCalcParams[0]->text().toDouble())/LineEditCalcParams[3]->text().toDouble()
+                            *(LineEditCalcParams[1]->text().toDouble() - LineEditCalcParams[0]->text().toDouble())/LineEditCalcParams[2]->text().toDouble())*2;
+        RAM = RAM*8/1024/1024;
+        RAM = RAM*8/1024/1024;
+        RAM = 1.0*int(RAM * 1000)/1000;
         ui->SizeOfRAMNeeded_Label->setText("Estimated (max)\n" + QString::number(RAM) + " MB of RAM");
     }
 }
@@ -97,11 +128,6 @@ void MainWindow::on_actionSettings_triggered()
     }
 }
 
-void MainWindow::on_actionAbout_program_triggered()
-{
-    //!!!
-}
-
 void MainWindow::on_Calculate_Button_clicked()
 {
     ui->Calculate_Button->setEnabled(false);
@@ -110,31 +136,45 @@ void MainWindow::on_Calculate_Button_clicked()
     ui->progressBar->setValue(0);
     auto start = std::chrono::high_resolution_clock::now();
     QVector<double> Mesh;
-    int N = (Calc_settings_R_max_d-Calc_settings_R_min_d)/Calc_settings_h_step_d + 1;
+    int N = (LineEditCalcParams[1]->text().toDouble()-LineEditCalcParams[0]->text().toDouble())/LineEditCalcParams[2]->text().toDouble()+ 1;
     for(int i = 0; i < N; i++)
     {
-        Mesh.append(Calc_settings_R_min_d+i*Calc_settings_h_step_d);
+        Mesh.append(LineEditCalcParams[0]->text().toDouble()+i*LineEditCalcParams[2]->text().toDouble());
     }
-    Task.Initialize_Param(Mesh, Calc_settings_h_spline_step_d, ui->UnitsType_Select->currentIndex(), Calc_settings_Mass1_d, Calc_settings_Mass2_d, Calc_settings_Radius1_d, Calc_settings_Radius2_d, ui->Potential_Equation_Box->text().toStdString());
+    Task.Initialize_Param(Mesh,
+                          LineEditCalcParams[3]->text().toDouble(),
+                          ui->UnitsType_Select->currentIndex(),
+                          LineEditCalcParams[5]->text().toDouble(),
+                          LineEditCalcParams[6]->text().toDouble(),
+                          LineEditCalcParams[7]->text().toDouble(),
+                          LineEditCalcParams[8]->text().toDouble(),
+                          ui->Potential_Equation_Box->text().toStdString());
     if(Task.IsMemAllocFailed())
     {
         std::string message = "Not enough memory.";
         QMessageBox::warning(this, "Error", tr(message.c_str()), QMessageBox::Ok);
         return;
     }
-    if(EnergyLimit_Enabled)
+    if(ui->Switch_EnergyLimit->isChecked())
     {
-        SuccessCalc = Task.Calculate_on_CPU(Calc_settings_l_d, ui->progressBar, EnergyLimit_d);
+        SuccessCalc = Task.Calculate_on_CPU(LineEditCalcParams[4]->text().toDouble(), ui->progressBar, LineEditCalcParams[9]->text().toDouble());
     }
     else
     {
-        SuccessCalc = Task.Calculate_on_CPU(Calc_settings_l_d, ui->progressBar);
+        SuccessCalc = Task.Calculate_on_CPU(LineEditCalcParams[4]->text().toDouble(), ui->progressBar);
     }
     if(SuccessCalc)
     {
-        QString parameters = "Rmax=" + QString::number(Calc_settings_R_max_d) + "|" + "Rmin=" + QString::number(Calc_settings_R_min_d) + "|" + "h=" + QString::number(Calc_settings_h_step_d) + "|" + "hspline="
-                             + QString::number(Calc_settings_h_spline_step_d) +  "|" + "mass1=" + QString::number(Calc_settings_Mass1_d) + "|" + "mass2=" + QString::number(Calc_settings_Mass2_d) + "|" + "l=" + QString::number(Calc_settings_l_d) + "|"
-                             + "Rch1=" + QString::number(Calc_settings_Radius1_d) + "|" + "Rch2=" + QString::number(Calc_settings_Radius2_d) + "|" + "Potential=" + QString::fromStdString(Potential_Expression) + "|";
+        QString parameters = "Rmax=" + QString::number(LineEditCalcParams[1]->text().toDouble())
+                             + "|" + "Rmin=" + QString::number(LineEditCalcParams[0]->text().toDouble())
+                             + "|" + "h=" + QString::number(LineEditCalcParams[2]->text().toDouble())
+                             + "|" + "hspline=" + QString::number(LineEditCalcParams[3]->text().toDouble())
+                            + "|" + "l=" + QString::number(LineEditCalcParams[4]->text().toDouble())
+                             + "|" + "mass1=" + QString::number(LineEditCalcParams[5]->text().toDouble())
+                             + "|" + "mass2=" + QString::number(LineEditCalcParams[6]->text().toDouble())
+                             + "|" + "Rch1=" + QString::number(LineEditCalcParams[7]->text().toDouble())
+                             + "|" + "Rch2=" + QString::number(LineEditCalcParams[8]->text().toDouble())
+                             + "|" + "Potential=" + QString::fromStdString(Potential_Expression) + "|";
             switch(ui->UnitsType_Select->currentIndex())
             {
             case(0):
@@ -148,9 +188,7 @@ void MainWindow::on_Calculate_Button_clicked()
                 break;
             }
         //Task.Show_WaveFunctions();
-        Result_Window = new Dialog_result(Task, Decimal_points_numbers, Sci_times_notation, ui->UnitsType_Select->currentIndex(), parameters, this);
-        Result_Window->setAttribute(Qt::WA_DeleteOnClose);
-        Result_Window->show();
+        Create_Result_Window(Task, parameters, Result_Window.size());
     }
     else
     {
@@ -169,7 +207,7 @@ void MainWindow::on_Calculate_Button_clicked()
     ui->Calculate_Button->setEnabled(true);
     auto end = std::chrono::high_resolution_clock::now();
     auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
-    ui->TimeSpend_Label->setText("Time spend \n"+QString::number(elapsed.count())+ " ms");
+    ui->TimeSpend_Label->setText("Elapsed time \n"+QString::number(elapsed.count())+ " ms");
 
 }
 
@@ -211,14 +249,14 @@ void MainWindow::DrawCrossAndCoord(QPoint Cursor)
 
 void MainWindow::DrawMesh()
 {
-    if(Potential_success && Calc_settings_success[0] && Calc_settings_success[1] && Calc_settings_success[2])
+    if(Potential_success && LineEditCalcParams_success[0] && LineEditCalcParams_success[1] && LineEditCalcParams_success[2])
     {
-        CountMeshPoints = (Calc_settings_R_max_d - Calc_settings_R_min_d)/Calc_settings_h_step_d + 1;
+        CountMeshPoints = (LineEditCalcParams[1]->text().toDouble()- LineEditCalcParams[0]->text().toDouble())/LineEditCalcParams[2]->text().toDouble() + 1;
         DataMeshPoints_x.clear();
-    DataMeshPoints_y.clear();
+        DataMeshPoints_y.clear();
         for(int i = 0; i < CountMeshPoints; i++)
         {
-            Potential_Equation_Parse_R = Calc_settings_R_min_d + i * Calc_settings_h_step_d;
+            Potential_Equation_Parse_R = LineEditCalcParams[0]->text().toDouble()+ i * LineEditCalcParams[2]->text().toDouble();
             if(!(std::isinf(Potential_Equation_Expression.value()) || std::isnan(Potential_Equation_Expression.value())))
             {
                 DataMeshPoints_x.append(Potential_Equation_Parse_R);
