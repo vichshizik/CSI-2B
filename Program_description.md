@@ -2,7 +2,7 @@
 ## Main window
 ![Interface of the main window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_MainWindow.png)
 
-<sub><sup> F5 in the program doesn't work (feedback from the smartest user).</sub></sup>
+<sub><sup> F5 in the program doesn't work (a feedback from the smartest user).</sub></sup>
 
 ### 1. The potential graph
 
@@ -77,6 +77,7 @@ Charge radius of the two-body system. It can be copied by clicking the left mous
 Button for saving results. More info in [Save file Window](#Save-file-window).
 
 ### 7. Selected energy state value
+
 
 ### 8. Charge radius of an energy state.
 
