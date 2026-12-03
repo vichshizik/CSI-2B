@@ -44,6 +44,7 @@ private slots:
 private:
     Ui::Dialog_result *ui;
     Dialog_SaveFile *SaveFile_Window;
+    bool eventFilter(QObject *object, QEvent *event);
 
     QCPItemText *CoordText;
     QVector<QVector<double>> Wave_functions;

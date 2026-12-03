@@ -193,7 +193,15 @@ void MainWindow::on_Calculate_Button_clicked()
                 break;
             }
             //Task.Show_WaveFunctions();
-            Create_Result_Window(Task, parameters, Result_Window.size());
+            if(Result_Window.size() < 1)
+            {
+                Create_Result_Window(Task, parameters, 0);
+            }
+            else
+            {
+                Create_Result_Window(Task, parameters, Result_Window[Result_Window.size()-1]->Get_index()+1);
+            }
+
         }
         else
         {

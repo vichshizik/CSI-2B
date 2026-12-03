@@ -49,8 +49,8 @@ Dialog_SaveFile::~Dialog_SaveFile()
 
 void Dialog_SaveFile::UpdateNameAndFolderOfFiles()
 {
-    //ui->FileNameShowLabel->setText("The selected files will be saved in\n" + FileSavingDirectory + "\n" +  "as \"" + "_Wave_E0.txt" + "\"");
-    //ui->FileNameShowLabel->setAlignment(Qt::AlignCenter);
+    ui->FileNameShowLabel->setText("The selected files will be saved in\n" + FileSavingDirectory + "\n" +  "as \""+ "\n" + ui->PrefixNameEdit->text() + "_Wave_E[n].txt" + "\"" + "\n" + ui->PrefixNameEdit->text() + "_Radial_E[n].txt" + "\"");
+    ui->FileNameShowLabel->setAlignment(Qt::AlignCenter);
 }
 
 void Dialog_SaveFile::on_PrefixNameEdit_textEdited()

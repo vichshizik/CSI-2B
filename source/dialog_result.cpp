@@ -6,6 +6,9 @@ Dialog_result::Dialog_result(SplineTwoBody_Eigen &Result, int Decimal_points_num
     , ui(new Ui::Dialog_result)
 {
     ui->setupUi(this);
+    ui->Parameters_Box->installEventFilter(this);
+    ui->Charge_Box->installEventFilter(this);
+    ui->Rms_Box->installEventFilter(this);
     Result.Export_Wave_Functions(Functions_x, Wave_functions, Radial_functions, Energies, Size_splined, Size_states);
     Result.Export_Mesh(Mesh_x, Mesh_Radial_y, Mesh_Wave_y, Size_mesh);
     Result.Export_Radius(Radius, Radius_Wave);
@@ -239,3 +242,42 @@ void Dialog_result::on_Dialog_result_finished()
     Window_Closed();
 }
 
+bool Dialog_result::eventFilter(QObject *object, QEvent *event)
+{
+    if((std::string(object->metaObject()->className()) == "QLineEdit") && (event->type() == QEvent::MouseButtonPress))
+    {
+        auto *mouseEvent = static_cast<QMouseEvent *>(event);
+        if(mouseEvent->button() == Qt::LeftButton)
+        {
+            if(object->objectName()== "Parameters_Box")
+            {
+                ui->Parameters_Box->selectAll();
+                ui->Parameters_Box->copy();
+                QTimer::singleShot(100, [this]()
+                                   {
+                                        QToolTip::showText(QCursor::pos(),"Copied!", this, rect(), 3000);
+                                   });
+            }
+            if(object->objectName()== "Charge_Box")
+            {
+                ui->Charge_Box->selectAll();
+                ui->Charge_Box->copy();
+                QTimer::singleShot(100, [this]()
+                                   {
+                                        QToolTip::showText(QCursor::pos(),"Copied!", this, rect(), 3000);
+                                   });
+            }
+            if(object->objectName()== "Rms_Box")
+            {
+                ui->Rms_Box->selectAll();
+                ui->Rms_Box->copy();
+                QTimer::singleShot(100, [this]()
+                                   {
+                                        QToolTip::showText(QCursor::pos(),"Copied!", this, rect(), 3000);
+                                   });
+            }
+            return true;
+        }
+    }
+    return false;
+}

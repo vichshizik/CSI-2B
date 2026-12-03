@@ -16,6 +16,8 @@ MainWindow::MainWindow(QWidget *parent)
     //Units select add types
     ui->UnitsType_Select->addItem("GeV|fm");
     ui->UnitsType_Select->addItem("Atomic units");
+    DescriptionOfBoxes();
+
 
     LineEditCalcParams = {ui->Calc_settings_R_min_Box,
                           ui->Calc_settings_R_max_Box,
@@ -116,6 +118,10 @@ void MainWindow::Close_Result_Window(int index)
         {
             Result_Window[i]->Index_Shift();
         }
+    }
+    for(int i = 0; i < Result_Window.size(); i++)
+    {
+        qDebug() << Result_Window[i]->Get_index();
     }
 }
 

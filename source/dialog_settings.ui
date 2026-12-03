@@ -32,6 +32,9 @@
    <string>Settings</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
+   <property name="spacing">
+    <number>6</number>
+   </property>
    <item row="2" column="2">
     <widget class="QLabel" name="Potential_Rmin_Label">
      <property name="sizePolicy">
