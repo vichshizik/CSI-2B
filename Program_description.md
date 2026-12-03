@@ -77,16 +77,19 @@ Charge radius of the two-body system. It can be copied by clicking the left mous
 Button for saving results. More info in [Save file Window](#Save-file-window).
 
 ### 7. Selected energy state value
-
+Selection of the energy state to display corresponding [wave/radial function](#Wave/Radial-function-graph).
 
 ### 8. Charge radius of an energy state.
+Charge radius of the corresponding [energy state](#Selected-energy-state-value).
 
 ### 9. Flip function button.
+Flips the corresponding radial/wave function. It affects the data being saved in [Save file window](#Save-file-window).
 
 ## Save file window
 ![Interface of the save file window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_SaveFile.png)
 
 ### 1. Function types selection to save
+
 
 ### 2. A prefix name for files
 
