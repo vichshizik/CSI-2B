@@ -2,7 +2,7 @@
 ## Main window
 ![Interface of the main window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_MainWindow.png)
 
-### 1. The potential graph.
+### 1. The potential graph
 
 The potential graph is shown as the blue line with red cicles, which represent points of the computational grid.
 
@@ -13,7 +13,7 @@ You can navigate through the graph:
 
 Besides it, coordinates are shown at the tip of the mouse cursor.
 
-### 2. Fields for enetering parameters of the problem.
+### 2. Fields for enetering parameters of the problem
 
 | Variable          | Valid value                     | Type of value | Description |
 | ---               | ---                             | ---           | --- |
@@ -28,7 +28,7 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 |R<sub>ch(m2)</sub> | 0&le;l<&infin;                  | Real          | The rms charge radii of the second particle |
 |Units              |                                 |               | Units selection for output results |
 
-### 3. The field for entering the potential equation.
+### 3. The field for entering the potential equation
 
 The potential can be entered as mathematical expression over "r". Full list of possible functions to use can be found on [ExprTk website](https://www.partow.net/programming/exprtk/index.html).
 In the table a few possible examples of potentials are provided.
@@ -38,35 +38,36 @@ In the table a few possible examples of potentials are provided.
 | Spherically symmetric harmonic oscillator | $V\left(r\right) = \dfrac{\mu\omega^{2}r^{2}}{2}, \omega=1, \mu=1$ | `r*r/2` |
 | Woods-Saxon | $V\left(r\right) = \dfrac{V_{0}}{1+\exp\left(\dfrac{r-b}{a}\right)}, V_{0}=-40, b=1.2, a=0.5$ | `-40/[1+exp([r-1.2]/0.5)]` |
 | Lennard-Jones | $V\left(r\right) = 4\epsilon\left[\left(\dfrac{\sigma}{r}\right)^{12} - \left(\dfrac{\sigma}{r}\right)^{6}\right], \epsilon=1, \sigma=1$ | `4*[(1/r)^12-(1/r)^6]` |
-### 4. Save/load buttons for parameters.
+### 4. Save/load buttons for parameters
 These buttons are used to save/load program parameters as a file. After pressing the button the user can select folder and name of the file, which is saved as `.ini` format.
-### 5. Settings button.
+### 5. Settings button
 This button is used to change program settings. More info in [Settings window paragraph](#Settings-window).
-### 6. Calculate button.
+### 6. Calculate button
 The button is used to start calculations. [Results window](#Results-window) will appear after calculations are done. Also, there are estimated RAM usage and elapsed time of calculations above the button.
 ## Settings window
 ![Interface of the settings window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Settings.png)
 
-### 1. Decimal point setting.
+### 1. Decimal point setting
 
-### 2. Display parameters of [the potential graph](#The-potential-graph.)
+### 2. Display parameters of the potential graph.
+[the potential graph](#The-potential-graph)
 
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
 
-### 1. Wave/Radial function graph.
+### 1. Wave/Radial function graph
 
-### 2. Parameters of a problem.
+### 2. Parameters of a problem
 
-### 3. Mesh points switch.
+### 3. Mesh points switch
 
-### 4. Change function type.
+### 4. Change function type
 
-### 5. Overall charge radius.
+### 5. Overall charge radius
 
-### 6. Save file button.
+### 6. Save file button
 
-### 7. Selected energy state value.
+### 7. Selected energy state value
 
 ### 8. Charge radius of an energy state.
 
@@ -75,14 +76,14 @@ The button is used to start calculations. [Results window](#Results-window) will
 ## Save file window
 ![Interface of the save file window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_SaveFile.png)
 
-### 1. Function types selection to save.
+### 1. Function types selection to save
 
-### 2. A prefix name for files.
+### 2. A prefix name for files
 
-### 3. Energy states selection to save.
+### 3. Energy states selection to save
 
-### 4. Information about saved files.
+### 4. Information about saved files
 
-### 5. Change destination folder button.
+### 5. Change destination folder button
 
 # Calculation example
