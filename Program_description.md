@@ -74,7 +74,7 @@ Changes the function type between radial and wave forms [on the graph](#Wave/Rad
 Charge radius of the two-body system. It can be copied by clicking the left mouse button.
 
 ### 6. Save file button
-Button for saving results. More info in [Save file Window](#Save-file-window).
+A button for saving results. More info in [Save file Window](#Save-file-window).
 
 ### 7. Selected energy state value
 Selection of the energy state to display corresponding [wave/radial function](#Wave/Radial-function-graph).
@@ -89,14 +89,17 @@ Flips the corresponding radial/wave function. It affects the data being saved in
 ![Interface of the save file window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_SaveFile.png)
 
 ### 1. Function types selection to save
-
+Selects what type of functions to save.
 
 ### 2. A prefix name for files
+A prefix name that can be defined when saving results.
 
 ### 3. Energy states selection to save
+Checking a desired energy state saves the corresponding wave/radial function of it.
 
 ### 4. Information about saved files
 
 ### 5. Change destination folder button
+A button to select a desired folder where results can be saved.
 
 # Calculation example
