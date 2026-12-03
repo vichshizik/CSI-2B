@@ -10,7 +10,7 @@ Dialog_SaveFile::Dialog_SaveFile(QVector<double> &Exported_x_axis , QVector<QVec
     , ui(new Ui::Dialog_SaveFile)
 {
     ui->setupUi(this);
-    FileSavingDirectory = qApp->applicationDirPath();
+    FileSavingDirectory = qApp->applicationDirPath() + QDir::separator();
     UpdateNameAndFolderOfFiles();
     Problem_parameters = parameters;
 

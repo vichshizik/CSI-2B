@@ -6,14 +6,14 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>335</width>
-    <height>294</height>
+    <width>360</width>
+    <height>360</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>250</width>
-    <height>294</height>
+    <width>360</width>
+    <height>360</height>
    </size>
   </property>
   <property name="maximumSize">
@@ -212,19 +212,19 @@
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>80</height>
+       <height>100</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>80</height>
+       <height>100</height>
       </size>
      </property>
      <property name="baseSize">
       <size>
        <width>0</width>
-       <height>80</height>
+       <height>100</height>
       </size>
      </property>
      <property name="font">
@@ -235,6 +235,18 @@
      </property>
      <property name="text">
       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;The selected files will be saved in &lt;br/&gt;&lt;br/&gt;as &amp;quot;_Wave_E0.txt&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="scaledContents">
+      <bool>false</bool>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+     <property name="margin">
+      <number>0</number>
+     </property>
+     <property name="indent">
+      <number>-1</number>
      </property>
     </widget>
    </item>
@@ -291,6 +303,12 @@
      <property name="maximumSize">
       <size>
        <width>16777215</width>
+       <height>30</height>
+      </size>
+     </property>
+     <property name="baseSize">
+      <size>
+       <width>0</width>
        <height>30</height>
       </size>
      </property>
