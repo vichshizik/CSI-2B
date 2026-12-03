@@ -46,6 +46,11 @@ This button is used to change program settings. More info in [Settings window pa
 The button is used to start calculations. [Results window](#Results-window) will appear after calculations are done. Also, there are estimated RAM usage and elapsed time of calculations above the button.
 ## Settings window
 ![Interface of the settings window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Settings.png)
+
+### 1. Decimal point setting.
+
+### 2. Display parameters of [the potential graph](#The-potential-graph).
+
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
 
