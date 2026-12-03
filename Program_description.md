@@ -48,14 +48,16 @@ The button is used to start calculations. [Results window](#Results-window) will
 ![Interface of the settings window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Settings.png)
 
 ### 1. Decimal point setting
+This setting sets the number of digits after decimal point on [the potential graph](#The-potential-graph).
 
-### 2. Display parameters of the potential graph.
-[the potential graph](#The-potential-graph)
+### 2. Display parameters of the potential graph
+Sets displaying bounds of [the potential graph](#The-potential-graph).
 
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
 
 ### 1. Wave/Radial function graph
+
 
 ### 2. Parameters of a problem
 
