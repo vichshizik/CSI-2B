@@ -66,10 +66,13 @@ Parameters for the solved problem. It can be copied by clicking the left mouse b
 Checking/unchecking the checkbox shows/hides the mesh of spline interpolation.
 
 ### 4. Change function type
+Changes the function type between radial and wave forms [on the graph](#Wave/Radial-function-graph).
 
 ### 5. Overall charge radius
+Charge radius of the two-body system. It can be copied by clicking the left mouse button.
 
 ### 6. Save file button
+Button for saving results. More info in [Save file Window](#Save-file-window).
 
 ### 7. Selected energy state value
 
