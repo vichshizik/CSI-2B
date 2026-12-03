@@ -46,7 +46,7 @@ qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
-QMAKE_CXXFLAGS +=
-QMAKE_MACOSX_DEPLOYMENT_TARGET = 13.3
+QMAKE_CXXFLAGS += -bigobj
 #INCLUDEPATH+= LibEigen/
-RESOURCES +=
+RESOURCES += \
+    resource.qrc
