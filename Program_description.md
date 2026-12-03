@@ -51,18 +51,33 @@ The button is used to start calculations. [Results window](#Results-window) will
 
 ### 1. Wave/Radial function graph.
 
-### 2. Energy state value.
+### 2. Parameters of a problem.
 
-### 3. Charge radii.
+### 3. Mesh points switch.
 
-### 4. Changing view buttons.
+### 4. Change function type.
 
-### 5. Mesh points switch.
+### 5. Overall charge radius.
 
-### 6. Parameters of a problem.
+### 6. Save file button.
 
-### 7. Save file button.
+### 7. Selected energy state value.
+
+### 8. Charge radius of an energy state.
+
+### 9. Flip function button.
 
 ## Save file window
 ![Interface of the save file window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_SaveFile.png)
+
+### 1. Function types selection to save.
+
+### 2. A prefix name for files.
+
+### 3. Energy states selection to save.
+
+### 4. Information about saved files.
+
+### 5. Change destination folder button.
+
 # Calculation example
