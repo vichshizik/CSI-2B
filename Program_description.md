@@ -13,7 +13,7 @@ You can navigate through the graph:
 
 Besides it, coordinates are shown at the tip of the mouse cursor.
 
-### 2. Fields for enetering parameters of the problem
+### 2. Fields for entering parameters of the problem
 
 | Variable          | Valid value                     | Type of value | Description |
 | ---               | ---                             | ---           | --- |
@@ -57,11 +57,13 @@ Sets displaying bounds of [the potential graph](#The-potential-graph).
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
 
 ### 1. Wave/Radial function graph
-
+Displays the wave/radial function of the [corresponding energy state](#Selected-energy-state-value).
 
 ### 2. Parameters of a problem
+Parameters for the solved problem. It can be copied by clicking the left mouse button.
 
 ### 3. Mesh points switch
+Checking/unchecking the checkbox shows/hides the mesh of spline interpolation.
 
 ### 4. Change function type
 
