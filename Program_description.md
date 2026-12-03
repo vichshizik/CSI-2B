@@ -17,16 +17,16 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 
 | Variable          | Valid value                     | Type of value | Description |
 | ---               | ---                             | ---           | --- |
-|R<sub>min</sub>    | 0&le;R<sub>min</sub><&infin;    | Real          | |
-|R<sub>max</sub>    | 0&lt;R<sub>max</sub><&infin;    | Real          | |
-|h                  | 0&lt;h<R<sub>max</sub>          | Real          | |
-|h<sub>spl</sub>    | 0&lt;h<sub>spl</sub>< h         | Real          | |
-|m<sub>1</sub>      | 0&lt;m<sub>1</sub><&infin;      | Real          | |
-|m<sub>2</sub>      | 0&lt;m<sub>2</sub><&infin;      | Real          | |
-|l                  | 0&le;l<&infin;                  | Integer       | |
-|R<sub>ch(m1)</sub> | 0&le;l<&infin;                  | Real          | |
-|R<sub>ch(m2)</sub> | 0&le;l<&infin;                  | Real          | |
-|Units              |                                 |               | |
+|R<sub>min</sub>    | 0&le;R<sub>min</sub><&infin;    | Real          | The lower limit of the calculation mesh |
+|R<sub>max</sub>    | 0&lt;R<sub>max</sub><&infin;    | Real          | The upper limit of the calculation mesh |
+|h                  | 0&lt;h<R<sub>max</sub>          | Real          | The step of the calculation mesh |
+|h<sub>spl</sub>    | 0&lt;h<sub>spl</sub>< h         | Real          | The step of spline interpolation |
+|m<sub>1</sub>      | 0&lt;m<sub>1</sub><&infin;      | Real          | The mass of the first particle |
+|m<sub>2</sub>      | 0&lt;m<sub>2</sub><&infin;      | Real          | The mass of the second particle|
+|l                  | 0&le;l<&infin;                  | Integer       | The orbital quantum number |
+|R<sub>ch(m1)</sub> | 0&le;l<&infin;                  | Real          | The rms charge radii of the first particle |
+|R<sub>ch(m2)</sub> | 0&le;l<&infin;                  | Real          | The rms charge radii of the second particle |
+|Units              |                                 |               | Units selection for output results |
 
 ### 3. The field for entering the potential equation.
 
