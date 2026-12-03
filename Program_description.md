@@ -49,7 +49,7 @@ The button is used to start calculations. [Results window](#Results-window) will
 
 ### 1. Decimal point setting.
 
-### 2. Display parameters of [the potential graph](#The-potential-graph).
+### 2. Display parameters of [the potential graph](#The-potential-graph.)
 
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
