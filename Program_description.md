@@ -1,6 +1,7 @@
 # Interface overview
 ## Main window
 ![Interface of the main window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_MainWindow.png)
+
 <sub><sup> F5 in the program doesn't work (feedback from the smartest user).</sub></sup>
 
 ### 1. The potential graph
