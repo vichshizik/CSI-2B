@@ -4,7 +4,8 @@ You can check out the documentation [here](./Program_description.md).
 
 # Prerequisites
 - Windows: Microsoft Visual C++ Redistributable.
-- Linux: 
+- Linux:
+- MacOS:
 
 # Installing
 
