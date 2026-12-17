@@ -14,7 +14,7 @@ void MainWindow::Calc_Settings_textEdited()
         Check_container(LineEditCalcParams[i], LineEditCalcParams_success[i]);
         if(LineEditCalcParams_success[i])
         {
-            if(LineEditCalcParams[i]->text().toDouble() < 0)
+            if(LineEditCalcParams[i]->text().toDouble() < 0 && (LineEditCalcParams[i]->objectName().toStdString() == "Switch_EnergyLimit"))
             {
                 LineEditSetErrorState(LineEditCalcParams[i], "The entered value cannot be lower than 0");
                 LineEditCalcParams_success[i] = false;

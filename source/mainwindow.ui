@@ -1039,7 +1039,7 @@ color: rgb(0, 0, 0);</string>
           </font>
          </property>
          <property name="text">
-          <string>Energy limit</string>
+          <string>Upper energy limit</string>
          </property>
         </widget>
        </item>
