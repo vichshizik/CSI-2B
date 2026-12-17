@@ -58,9 +58,9 @@ Sets displaying bounds of [the potential graph](#The-potential-graph).
 
 | Variable                  | Valid value                     | Type of value | Description |
 | ---                       | ---                             | ---           | --- |
-|Visual R<sub>min</sub>     | 0&le;R<sub>min</sub><&infin;    | Real          | The lower limit of displaying the potential |
-|Visual R<sub>max</sub>     | 0&lt;R<sub>max</sub><&infin;    | Real          | The upper limit of displaying the potential |
-|Step                       | 0&lt;h<R<sub>max</sub>          | Real          | The step of displaying the potential |
+|Visual R<sub>min</sub>     | 0&le;R<sub>min</sub><&infin;    | Real          | The lower limit of displaying the potential graph |
+|Visual R<sub>max</sub>     | 0&lt;R<sub>max</sub><&infin;    | Real          | The upper limit of displaying the potential graph |
+|Step                       | 0&lt;h<R<sub>max</sub>          | Real          | The step of displaying the potential graph |
 
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
