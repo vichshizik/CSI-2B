@@ -71,8 +71,6 @@ private:
     void DrawCrossAndCoord(QPoint Cursor);
     std::string GetFormattedNumber(double Value);
     void Window_Closed();
-
-
 };
 
 #endif // DIALOG_RESULT_H

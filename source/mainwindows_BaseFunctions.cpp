@@ -29,11 +29,15 @@ void MainWindow::LineEditSetNoErrorState(QLineEdit* lineedit)
 
 void MainWindow::Set_Graph_Style(QCustomPlot *Graph)
 {
+    Graph->xAxis->setLabelFont(QFont("Segoe UI", 12));
+    Graph->yAxis->setLabelFont(QFont("Segoe UI", 12));
+    Graph->xAxis->setLabelColor(Qt::black);
+    Graph->yAxis->setLabelColor(Qt::black);
+    Graph->xAxis->setLabel("r");
+    Graph->yAxis->setLabel("U(r)");
     Graph->axisRect()->setupFullAxesBox();
     Graph->xAxis->setRange(-20, 20);
     Graph->yAxis->setRange(-20, 20);
-    Graph->xAxis->setLabel("Re(k)");
-    Graph->yAxis->setLabel("Im(k)");
     Graph->xAxis->setVisible(true);
     Graph->yAxis->setVisible(true);
     Graph->xAxis->grid()->setPen(QPen(QColor(140, 140, 140), 1, Qt::DotLine));
@@ -227,8 +231,8 @@ void MainWindow::on_Calculate_Button_clicked()
 
 void MainWindow::DrawCrossAndCoord(QPoint Cursor)
 {
-    ui->PlotPotential->graph(2)->data()->clear();
     ui->PlotPotential->graph(3)->data()->clear();
+    ui->PlotPotential->graph(4)->data()->clear();
     QVector<double> xData;
     QVector<double> yData;
     xData.append(ui->PlotPotential->xAxis->pixelToCoord(Cursor.x()));
@@ -236,7 +240,7 @@ void MainWindow::DrawCrossAndCoord(QPoint Cursor)
 
     xData.append(ui->PlotPotential->xAxis->pixelToCoord(Cursor.x()));
     yData.append(ui->PlotPotential->yAxis->pixelToCoord(ui->PlotPotential->height()));
-    ui->PlotPotential->graph(2)->setData(xData, yData);
+    ui->PlotPotential->graph(3)->setData(xData, yData);
 
     xData.clear();
     yData.clear();
@@ -247,7 +251,7 @@ void MainWindow::DrawCrossAndCoord(QPoint Cursor)
     xData.append(ui->PlotPotential->xAxis->pixelToCoord(ui->PlotPotential->width()));
     yData.append(ui->PlotPotential->yAxis->pixelToCoord(Cursor.y()));
 
-    ui->PlotPotential->graph(3)->setData(xData, yData);
+    ui->PlotPotential->graph(4)->setData(xData, yData);
 
     double coord_x = ui->PlotPotential->xAxis->pixelToCoord(Cursor.x());
     double coord_y = ui->PlotPotential->yAxis->pixelToCoord(Cursor.y());
@@ -265,10 +269,14 @@ void MainWindow::DrawMesh()
 {
     if(Potential_success && LineEditCalcParams_success[0] && LineEditCalcParams_success[1] && LineEditCalcParams_success[2])
     {
+        ui->PlotPotential->graph(1)->data()->clear();
+        ui->PlotPotential->graph(2)->data()->clear();
         CountMeshPoints = (LineEditCalcParams[1]->text().toDouble()- LineEditCalcParams[0]->text().toDouble())/LineEditCalcParams[2]->text().toDouble() + 1;
         DataMeshPoints_x.clear();
         DataMeshPoints_y.clear();
-        for(int i = 0; i < CountMeshPoints; i++)
+        Potential_Equation_Parse_R = LineEditCalcParams[0]->text().toDouble();
+        ui->PlotPotential->graph(2)->addData(Potential_Equation_Parse_R, Potential_Equation_Expression.value());
+        for(int i = 1; i < CountMeshPoints-1; i++)
         {
             Potential_Equation_Parse_R = LineEditCalcParams[0]->text().toDouble()+ i * LineEditCalcParams[2]->text().toDouble();
             if(!(std::isinf(Potential_Equation_Expression.value()) || std::isnan(Potential_Equation_Expression.value())))
@@ -277,10 +285,11 @@ void MainWindow::DrawMesh()
                 DataMeshPoints_y.append(Potential_Equation_Expression.value());
             }
         }
+        Potential_Equation_Parse_R = LineEditCalcParams[0]->text().toDouble()+ (CountMeshPoints-1) * LineEditCalcParams[2]->text().toDouble();
+        ui->PlotPotential->graph(2)->addData(Potential_Equation_Parse_R, Potential_Equation_Expression.value());
+        ui->PlotPotential->graph(1)->setData(DataMeshPoints_x, DataMeshPoints_y);
+        ui->PlotPotential->replot();
     }
-    ui->PlotPotential->graph(1)->data()->clear();
-    ui->PlotPotential->graph(1)->setData(DataMeshPoints_x, DataMeshPoints_y);
-    ui->PlotPotential->replot();
 }
 
 void MainWindow::MouseMovePlotPotential(QMouseEvent *event)

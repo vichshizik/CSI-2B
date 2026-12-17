@@ -1,7 +1,6 @@
 #ifndef DIALOG_SETTINGS_H
 #define DIALOG_SETTINGS_H
 
-#include "qlineedit.h"
 #include <QDialog>
 #include <QtWidgets/qspinbox.h>
 
@@ -26,7 +25,7 @@ private:
     QList<QLineEdit*> LineEditVisualSettings;
 
 public:
-    QList<QLineEdit*> get_LineEditVisualSettings();
+    QList<QLineEdit*>& get_LineEditVisualSettings();
 
     QSpinBox* get_Decimal_point_Box();
 

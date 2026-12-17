@@ -372,7 +372,7 @@ color: rgb(0, 0, 0);</string>
       <enum>Qt::LayoutDirection::LeftToRight</enum>
      </property>
      <property name="text">
-      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Visual parameters of&lt;/p&gt;&lt;p align=&quot;center&quot;&gt;potential and charge distribution&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Visual parameters of&lt;/p&gt;&lt;p align=&quot;center&quot;&gt;potential&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignmentFlag::AlignCenter</set>

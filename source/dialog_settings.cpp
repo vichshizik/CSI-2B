@@ -18,7 +18,7 @@ Dialog_settings::Dialog_settings(QWidget *parent)
     }
 }
 
-QList<QLineEdit*> Dialog_settings::get_LineEditVisualSettings()
+QList<QLineEdit*> &Dialog_settings::get_LineEditVisualSettings()
 {
     return LineEditVisualSettings;
 }

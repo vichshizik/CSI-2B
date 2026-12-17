@@ -39,9 +39,9 @@ MainWindow::MainWindow(QWidget *parent)
 
 
     //Create and fill Success flags for LineEdit boxes
-    LineEditCalcParams_success.resize(10);
+    LineEditCalcParams_success.resize(LineEditCalcParams.size());
     LineEditCalcParams_success.fill(true);
-    VisualSettings_success.resize(3);
+    VisualSettings_success.resize(Settings_Window->get_LineEditVisualSettings().size());
     VisualSettings_success.fill(true);
     Potential_success = true;
 
@@ -52,19 +52,12 @@ MainWindow::MainWindow(QWidget *parent)
     //Settings Window
     Sci_times_notation = 1e4;
 
-    //Settings for PlotPotential
     Set_Graph_Style(ui->PlotPotential);
-    ui->PlotPotential->addGraph();
     ui->PlotPotential->setInteractions(QCP::iRangeDrag | QCP::iRangeZoom);
+    //Settings for PlotPotential
+    ui->PlotPotential->addGraph();
     ui->PlotPotential->graph(0)->setLineStyle(QCPGraph::LineStyle(QCPCurve::lsLine));
     ui->PlotPotential->graph(0)->setPen(QPen(Qt::blue, 1.5));
-    ui->PlotPotential->xAxis->setLabelFont(QFont("Segoe UI", 12));
-    ui->PlotPotential->yAxis->setLabelFont(QFont("Segoe UI", 12));
-    ui->PlotPotential->xAxis->setLabel("r");
-    ui->PlotPotential->xAxis->setLabelColor(Qt::black);
-    ui->PlotPotential->yAxis->setLabel("U(r)");
-    ui->PlotPotential->yAxis->setLabelColor(Qt::black);
-    ui->PlotPotential->rescaleAxes();
 
     Potential_Equation_Parser.settings().disable_all_control_structures();
     Potential_Equation_Parser.settings().disable_all_logic_ops();
@@ -72,33 +65,38 @@ MainWindow::MainWindow(QWidget *parent)
     Potential_Equation_Expression.register_symbol_table(Potential_Equation_Table);
 
 
-    //Settings for display step points
+    //Settings for displaying step points
     ui->PlotPotential->addGraph();
     ui->PlotPotential->graph(1)->setLineStyle(QCPGraph::lsNone);
     ui->PlotPotential->graph(1)->setScatterStyle(QCPScatterStyle(QCPScatterStyle::ssCircle));
     ui->PlotPotential->graph(1)->setPen(QPen(Qt::red, 1.5, Qt::SolidLine));
 
+    //Settings for displaying the first and the last points
+    ui->PlotPotential->addGraph();
+    ui->PlotPotential->graph(2)->setLineStyle(QCPGraph::lsNone);
+    ui->PlotPotential->graph(2)->setScatterStyle(QCPScatterStyle(QCPScatterStyle::ssDisc));
+    ui->PlotPotential->graph(2)->setPen(QPen(Qt::red, 1.5, Qt::SolidLine));
 
-    //Settings for display Coordinates
+    //Settings for displaying Coordinates
     ui->PlotPotential->addGraph();
     ui->PlotPotential->addGraph();
-    ui->PlotPotential->graph(2)->setLineStyle(QCPGraph::LineStyle(QCPCurve::lsLine));
-    ui->PlotPotential->graph(2)->setPen(QPen(Qt::blue, 0.5, Qt::DashLine));
     ui->PlotPotential->graph(3)->setLineStyle(QCPGraph::LineStyle(QCPCurve::lsLine));
     ui->PlotPotential->graph(3)->setPen(QPen(Qt::blue, 0.5, Qt::DashLine));
+    ui->PlotPotential->graph(4)->setLineStyle(QCPGraph::LineStyle(QCPCurve::lsLine));
+    ui->PlotPotential->graph(4)->setPen(QPen(Qt::blue, 0.5, Qt::DashLine));
     CoordText = new QCPItemText(ui->PlotPotential);
     CoordText->setText(QString("(%1, %2)").arg(0).arg(0));
     CoordText->position->setCoords(QPointF(ui->PlotPotential->xAxis->pixelToCoord(50), ui->PlotPotential->yAxis->pixelToCoord(-10)));
     CoordText->setFont(QFont(font().family(), 10));
 
+
     LoadSettings(Program_settings_path);
-    Calc_Settings_textEdited();
-    Potential_Equation_Parse();
 
     //Calculate needed RAM (max)
     CalculateRAMNeeded();
 
     //Display calc mesh
+    Potential_Equation_Parse();
     DrawMesh();
 }
 
@@ -118,10 +116,6 @@ void MainWindow::Close_Result_Window(int index)
         {
             Result_Window[i]->Index_Shift();
         }
-    }
-    for(int i = 0; i < Result_Window.size(); i++)
-    {
-        qDebug() << Result_Window[i]->Get_index();
     }
 }
 
