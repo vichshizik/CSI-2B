@@ -56,6 +56,12 @@ This setting sets the number of digits after decimal point on [the potential gra
 ### 2. Display parameters of the potential graph
 Sets displaying bounds of [the potential graph](#The-potential-graph).
 
+| Variable          | Valid value                     | Type of value | Description |
+| ---               | ---                             | ---           | --- |
+|R<sub>min</sub>    | 0&le;R<sub>min</sub><&infin;    | Real          | The lower limit of the calculation mesh |
+|R<sub>max</sub>    | 0&lt;R<sub>max</sub><&infin;    | Real          | The upper limit of the calculation mesh |
+|h                  | 0&lt;h<R<sub>max</sub>          | Real          | The step of the calculation mesh. There must be at least three equidistant points |
+
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
 
