@@ -5,7 +5,6 @@
 <sub><sup> F5 in the program doesn't work (a feedback from the smartest user).</sub></sup>
 
 ### 1. The potential graph
-
 The potential graph is shown as the blue line with red cicles, which represent points of the computational grid.
 
 You can navigate through the graph:
@@ -13,10 +12,9 @@ You can navigate through the graph:
 - scroll the mouse wheel to scale up and down the graph;
 - scroll the mouse wheel at axes to scale it up and down.
 
-Besides it, coordinates are shown at the tip of the mouse cursor.
+Besides that, coordinates are shown at the tip of the mouse cursor.
 
 ### 2. Fields for entering parameters of the problem
-
 | Variable          | Valid value                     | Type of value | Description |
 | ---               | ---                             | ---           | --- |
 |R<sub>min</sub>    | 0&le;R<sub>min</sub><&infin;    | Real          | The lower limit of the calculation mesh |
@@ -31,7 +29,6 @@ Besides it, coordinates are shown at the tip of the mouse cursor.
 |Units              |                                 |               | Units selection for output results |
 
 ### 3. The field for entering the potential equation
-
 The potential can be entered as mathematical expression over "r". Full list of possible functions to use can be found on [ExprTk website](https://www.partow.net/programming/exprtk/index.html).
 In the table a few possible examples of potentials are provided.
 
@@ -40,12 +37,16 @@ In the table a few possible examples of potentials are provided.
 | Spherically symmetric harmonic oscillator | $V\left(r\right) = \dfrac{\mu\omega^{2}r^{2}}{2}, \omega=1, \mu=1$ | `r*r/2` |
 | Woods-Saxon | $V\left(r\right) = \dfrac{V_{0}}{1+\exp\left(\dfrac{r-b}{a}\right)}, V_{0}=-40, b=1.2, a=0.5$ | `-40/[1+exp([r-1.2]/0.5)]` |
 | Lennard-Jones | $V\left(r\right) = 4\epsilon\left[\left(\dfrac{\sigma}{r}\right)^{12} - \left(\dfrac{\sigma}{r}\right)^{6}\right], \epsilon=1, \sigma=1$ | `4*[(1/r)^12-(1/r)^6]` |
+
 ### 4. Save/load buttons for parameters
-These buttons are used to save/load program parameters as a file. After pressing the button the user can select folder and name of the file, which is saved as `.ini` format.
+These buttons are used to save/load program parameters as a file. After pressing the button the user can select folder and name of the file, which is saved as `.ini` format. In some cases, you can reset current config file by deleting 'config.ini' file at the program's directory path while the program is closed.
+
 ### 5. Settings button
 This button is used to change program settings. More info in [Settings window paragraph](#Settings-window).
+
 ### 6. Calculate button
 The button is used to start calculations. [Results window](#Results-window) will appear after calculations are done. Also, there are estimated RAM usage and elapsed time of calculations above the button.
+
 ## Settings window
 ![Interface of the settings window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Settings.png)
 
@@ -57,6 +58,8 @@ Sets displaying bounds of [the potential graph](#The-potential-graph).
 
 ## Results window
 ![Interface of the results window](https://github.com/vichshizik/CSI-2B/blob/main/Interface_Result.png)
+
+There is a limit of result windows that can be opened simultaneously which is equal to 256.
 
 ### 1. Wave/Radial function graph
 Displays the wave/radial function of the [corresponding energy state](#Selected-energy-state-value).
