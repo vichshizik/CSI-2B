@@ -111,4 +111,7 @@ Checking a desired energy state saves the corresponding wave/radial function of 
 ### 5. Change destination folder button
 A button to select a desired folder where results can be saved.
 
+### Example of saved file
+![Saved Result](https://github.com/vichshizik/CSI-2B/blob/main/Saved_result.png)
+
 # Calculation example
