@@ -3,8 +3,8 @@ CSI-2B is a program for solving radial Schrodinger equation using cubic spline i
 You can check out the documentation [here](./Program_description.md).
 
 # Prerequisites
-- Windows: Microsoft Visual C++ Redistributable.
-- Linux: 'xcb-cursor0' or 'libxcb-cursor0'
+- Windows: `Microsoft Visual C++ Redistributable`
+- Linux: `xcb-cursor0` or `libxcb-cursor0`
 - MacOS:
 
 # Installing
