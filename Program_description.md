@@ -114,4 +114,6 @@ A button to select a desired folder where results can be saved.
 ### Example of saved file
 ![Saved Result](https://github.com/vichshizik/CSI-2B/blob/main/Saved_result.png)
 
-# Calculation example
+# Calculation examples
+## Example 1
+
