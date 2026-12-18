@@ -4,7 +4,7 @@ You can check out the documentation [here](./Program_description.md).
 
 # Prerequisites
 - Windows: Microsoft Visual C++ Redistributable.
-- Linux:
+- Linux: 'xcb-cursor0' or 'libxcb-cursor0'
 - MacOS:
 
 # Installing
