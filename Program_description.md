@@ -126,3 +126,4 @@ The potential $V\left(r\right) = -7.5r^{2}\exp{-r}$ with $m_{1} = 1, m_{2} = 1, 
 
 ![Saved Result](https://github.com/vichshizik/CSI-2B/blob/main/Examples/Example_1.png)
 
+## Example 2
