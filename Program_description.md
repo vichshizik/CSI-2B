@@ -117,11 +117,11 @@ A button to select a desired folder where results can be saved.
 # Calculation examples
 ## Example 1
 The potential $V\left(r\right) = -7.5r^{2}\exp{-r}$ with $m_{1} = 1, m_{2} = 1, l=0$ using the calculation mesh $h=0.5$ and the spline mesh $h_{spl} = 0.1$ in the interval $R_{min} =0, R_{max} = 10$ gives energies in the table below. Calculated functions are located at [Example 1](https://github.com/vichshizik/CSI-2B/tree/main/Examples/Example%201) folder.
-| Energy          | $<r_{state rms}>^{1/2}$ |
-| ---             | ---                     |
-|-3.1045          | 1.476                   |
-|-1.45705         | 3.124                   |
-|-0.330077        | 7.273                   |
+| Energy                    | $<r_{state rms}>^{1/2}$ |
+| ---                       | ---                     |
+|$E_{0}=-3.1045  $          | 1.476                   |
+|$E_{1}=-1.45705 $          | 3.124                   |
+|$E_{2}=-0.330077$          | 7.273                   |
 
 
 ![Saved Result](https://github.com/vichshizik/CSI-2B/blob/main/Examples/Example_1.png)
